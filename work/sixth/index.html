@@ -16,6 +16,76 @@
   <script src="../../common/js/jquery.js"></script>
   <script>
     // 回答はここに書いてね
+    $(function() {
+      let original = $('#wrapper').html();
+      let failHtml =
+      `
+        <p class="text">逃げられてしまった...</p>
+        <button class="btn mt" data-js="reset">戻る</button>
+      `;
+      let doneHtml =
+      `
+        <p class="name">ゲットしました</p>
+        <div>
+          <img class="img" src='https://pokeapi.co/api/v2/item/4' alt="">
+        </div>
+        <button class="btn" data-js="reset">戻る</button>
+      `;
+      $(document).on('click', '#pokemon_search', function() {
+        $.ajax({
+          url: "https://pokeapi.co/api/v2/pokemon/1",
+          type: "GET",
+
+          success: function(response) {
+            let encountHtml =
+              `
+                <p class="name">${response.name}</p>
+                <div>
+                  <img class="img" src="${response.sprites.front_default}" alt="">
+                </div>
+                <div>
+                  <button class="btn" id="catch">捕まえる</button>
+                  <button class="btn" data-js="reset">逃げる</button>
+                </div>
+              `;
+            $('#wrapper').html(encountHtml);
+          },
+          error: function() {
+            console.log('取得失敗');
+          }
+        });
+      });
+
+      $(document).on('click', '[data-js="reset"]', function() {
+        $('#wrapper').html(original);
+      });
+
+      $(document).on('click', '#catch', function() {
+        if(Math.random() > 0.5) {
+          $.ajax({
+            url: "https://pokeapi.co/api/v2/item/4",
+            type: "GET",
+
+            success: function(response) {
+              let doneHtml =
+              `
+                <p class="name">ゲットしました</p>
+                <div>
+                  <img class="img" src="${response.sprites.default}" alt="">
+                </div>
+                <button class="btn" data-js="reset">戻る</button>
+              `;
+              $('#wrapper').html(doneHtml);
+            },
+            error: function() {
+              console.log('取得失敗');
+            }
+          });
+        }else {
+          $('#wrapper').html(failHtml);
+        }
+      });
+    });
   </script>
 </body>
 </html>
