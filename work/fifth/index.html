@@ -102,12 +102,12 @@
       $(function() {
         function filterList() {
           var selectedValue = $('select').val();
+          if(selectedValue === 'all') {
+            $('.list li').show();
+            return;
+          }
           $('.list li').each(function (index, element) {
             var category = $(element).data('category-type');
-            if(selectedValue === 'all') {
-              $(element).show();
-              return;
-            }
             if(category === selectedValue) {
               $(element).show();
             } else {
