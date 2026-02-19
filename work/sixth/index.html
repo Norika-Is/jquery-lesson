@@ -23,14 +23,6 @@
         <p class="text">逃げられてしまった...</p>
         <button class="btn mt" data-js="reset">戻る</button>
       `;
-      let doneHtml =
-      `
-        <p class="name">ゲットしました</p>
-        <div>
-          <img class="img" src='https://pokeapi.co/api/v2/item/4' alt="">
-        </div>
-        <button class="btn" data-js="reset">戻る</button>
-      `;
       $(document).on('click', '#pokemon_search', function() {
         $.ajax({
           url: "https://pokeapi.co/api/v2/pokemon/1",
