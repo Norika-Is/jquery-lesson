@@ -18,22 +18,24 @@
     // 回答はここに書いてね
     $(function() {
       let original = $('#wrapper').html();
-      let failHtml =
-      `
-        <p class="text">逃げられてしまった...</p>
-        <button class="btn mt" data-js="reset">戻る</button>
-      `;
       $(document).on('click', '#pokemon_search', function() {
+        let pokemonId = Math.floor(Math.random() * 151)+ 1;
         $.ajax({
-          url: "https://pokeapi.co/api/v2/pokemon/1",
-          type: "GET",
-
-          success: function(response) {
+          url: "https://pokeapi.co/api/v2/pokemon/" + pokemonId,
+          method: "GET",
+        }).done(function(pokemonRes) {
+          $.ajax({
+            url: pokemonRes.species.url,
+            method: "GET",
+          }).done(function(res) {
+            let japaneseName = res.names.find(function(nameObj) {
+              return nameObj.language.name === 'ja-hrkt';
+            });
             let encountHtml =
               `
-                <p class="name">${response.name}</p>
+                <p class="name">${japaneseName.name}</p>
                 <div>
-                  <img class="img" src="${response.sprites.front_default}" alt="">
+                  <img class="img" src="${pokemonRes.sprites.front_default}" alt="">
                 </div>
                 <div>
                   <button class="btn" id="catch">捕まえる</button>
@@ -41,39 +43,39 @@
                 </div>
               `;
             $('#wrapper').html(encountHtml);
-          },
-          error: function() {
-            console.log('取得失敗');
-          }
+          });
+        }).fail(function(err) {
+          console.log(err);
         });
       });
-
       $(document).on('click', '[data-js="reset"]', function() {
+        console.log(original)
         $('#wrapper').html(original);
       });
-
       $(document).on('click', '#catch', function() {
         if(Math.random() > 0.5) {
           $.ajax({
             url: "https://pokeapi.co/api/v2/item/4",
             type: "GET",
-
-            success: function(response) {
-              let doneHtml =
+          }).done(function(res) {
+            let doneHtml =
               `
                 <p class="name">ゲットしました</p>
                 <div>
-                  <img class="img" src="${response.sprites.default}" alt="">
+                  <img class="img" src="${res.sprites.default}" alt="">
                 </div>
                 <button class="btn" data-js="reset">戻る</button>
               `;
-              $('#wrapper').html(doneHtml);
-            },
-            error: function() {
-              console.log('取得失敗');
-            }
-          });
+            $('#wrapper').html(doneHtml);
+            }).fail(function(err) {
+              console.log('err');
+            });
         }else {
+          let failHtml =
+            `
+              <p class="text">逃げられてしまった...</p>
+              <button class="btn mt" data-js="reset">戻る</button>
+            `;
           $('#wrapper').html(failHtml);
         }
       });
